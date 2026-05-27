@@ -1,0 +1,52 @@
+# ==========================================
+# FASE 5 - FUNDAMENTOS DE PROGRAMACIÓN
+# Problema 4 - Videoteca Digital
+# Jose Antonio Perez Palacio
+# Grupo: 1036
+# ==========================================
+
+# Matriz con la información de los títulos
+# [Título, Año, Calificación, Género]
+
+videoteca = [
+    ["Inception", 2010, 9.0, "Ciencia Ficción"],
+    ["Avatar 2", 2022, 8.1, "Acción"],
+    ["Titanic", 1997, 8.5, "Drama"],
+    ["Spider-Man No Way Home", 2021, 8.7, "Acción"],
+    ["Interstellar", 2014, 9.2, "Ciencia Ficción"],
+    ["Encanto", 2021, 7.8, "Animación"],
+    ["Dune", 2023, 8.4, "Ciencia Ficción"]
+]
+
+# Función para contar títulos que cumplen las condiciones
+def contar_titulos(matriz, calificacion_minima, anio_limite):
+
+    contador = 0
+
+    for titulo in matriz:
+
+        nombre = titulo[0]
+        anio = titulo[1]
+        calificacion = titulo[2]
+
+        # Validar condiciones
+        if calificacion >= calificacion_minima and anio >= anio_limite:
+            contador += 1
+
+            print("Título:", nombre)
+            print("Año:", anio)
+            print("Calificación:", calificacion)
+            print("-----------------------------")
+
+    return contador
+
+
+# Datos de búsqueda
+calificacion_minima = 8.0
+anio_limite = 2020
+
+# Llamado de la función
+resultado = contar_titulos(videoteca, calificacion_minima, anio_limite)
+
+# Resultado final
+print("Total de títulos que cumplen los criterios:", resultado)
